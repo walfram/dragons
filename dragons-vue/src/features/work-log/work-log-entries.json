@@ -1,0 +1,102 @@
+[
+  {
+    "title": "Daily Standup",
+    "description": "Attend 15-minute team sync to discuss progress, blockers, and plan for the day.",
+    "recurring": true
+  },
+  {
+    "title": "Code Review",
+    "description": "Review pull requests assigned by teammates and provide constructive feedback.",
+    "recurring": true
+  },
+  {
+    "title": "Fix Login Bug",
+    "description": "Resolve the reported issue where users are unable to log in with SSO on mobile devices.",
+    "recurring": false
+  },
+  {
+    "title": "Weekly Planning",
+    "description": "Participate in sprint planning session to estimate tickets and set weekly goals.",
+    "recurring": true
+  },
+  {
+    "title": "Write Unit Tests",
+    "description": "Add missing unit tests for the authentication service to improve code coverage.",
+    "recurring": false
+  },
+  {
+    "title": "Update Documentation",
+    "description": "Refresh the API documentation to reflect recent endpoint changes and new parameters.",
+    "recurring": false
+  },
+  {
+    "title": "Refactor Dashboard Component",
+    "description": "Break the large dashboard component into smaller, more maintainable subcomponents.",
+    "recurring": false
+  },
+  {
+    "title": "Sprint Retrospective",
+    "description": "Reflect with the team on what went well, what didn't, and actionable improvements.",
+    "recurring": true
+  },
+  {
+    "title": "Customer Support Triage",
+    "description": "Review incoming support tickets and route them to the appropriate teams.",
+    "recurring": true
+  },
+  {
+    "title": "Database Migration",
+    "description": "Run migration scripts to add new columns and indexes on the orders table.",
+    "recurring": false
+  },
+  {
+    "title": "Backlog Grooming",
+    "description": "Refine and prioritize items in the backlog with product owners.",
+    "recurring": true
+  },
+  {
+    "title": "Performance Profiling",
+    "description": "Profile the checkout flow to identify and address slow rendering bottlenecks.",
+    "recurring": false
+  },
+  {
+    "title": "Pair Programming Session",
+    "description": "Pair with a junior developer to implement the notification preferences feature.",
+    "recurring": false
+  },
+  {
+    "title": "Deploy to Staging",
+    "description": "Trigger the CI/CD pipeline to deploy the latest build to the staging environment.",
+    "recurring": true
+  },
+  {
+    "title": "Security Audit",
+    "description": "Review dependencies for known vulnerabilities and update packages accordingly.",
+    "recurring": false
+  },
+  {
+    "title": "Design Review Meeting",
+    "description": "Walk through the new onboarding flow designs with the design and product teams.",
+    "recurring": false
+  },
+  {
+    "title": "Monthly Report",
+    "description": "Compile metrics and summaries of completed work for the monthly stakeholder report.",
+    "recurring": true
+  },
+  {
+    "title": "Fix Responsive Layout",
+    "description": "Adjust the settings page grid so it renders correctly on tablet and small screens.",
+    "recurring": false
+  },
+  {
+    "title": "Knowledge Sharing Talk",
+    "description": "Present a short internal talk on best practices for TypeScript generics.",
+    "recurring": false
+  },
+  {
+    "title": "Cleanup Tech Debt",
+    "description": "Remove deprecated utility functions and replace remaining usages across the codebase.",
+    "recurring": true
+  }
+]

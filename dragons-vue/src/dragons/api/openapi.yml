@@ -1,0 +1,345 @@
+openapi: 3.0.3
+info:
+  title: Dragons of Mugloar API
+  description: Dragons of Mugloar game API.
+  version: 1.0.0
+servers:
+  - url: https://dragonsofmugloar.com/api/v2
+paths:
+  /game/start:
+    post:
+      operationId: startGame
+      summary: Start a new game
+      tags:
+        - Game
+      responses:
+        '200':
+          description: A new game was started.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StartGameResponse'
+  /{gameId}/investigate/reputation:
+    post:
+      operationId: investigateReputation
+      summary: Run an investigation about your reputation
+      tags:
+        - Investigation
+      parameters:
+        - $ref: '#/components/parameters/GameId'
+      responses:
+        '200':
+          description: Reputation values for the game.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReputationResponse'
+        '404':
+          $ref: '#/components/responses/GameNotFound'
+        '410':
+          $ref: '#/components/responses/GameOver'
+  /{gameId}/messages:
+    get:
+      operationId: getMessages
+      summary: Get all messages (tasks) from the messageboard
+      tags:
+        - Message
+      parameters:
+        - $ref: '#/components/parameters/GameId'
+      responses:
+        '200':
+          description: The available messages.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessagesResponse'
+        '404':
+          $ref: '#/components/responses/GameNotFoundHtml'
+        '410':
+          $ref: '#/components/responses/GameOver'
+  /{gameId}/solve/{adId}:
+    post:
+      operationId: solveMessage
+      summary: Try to solve one of the messages
+      tags:
+        - Message
+      parameters:
+        - $ref: '#/components/parameters/GameId'
+        - name: adId
+          in: path
+          required: true
+          description: Unique message (ad) ID.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The result of the attempt.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SolveMessageResponse'
+        '400':
+          description: The request may be rejected intermittently, even when valid.
+        '404':
+          $ref: '#/components/responses/GameNotFoundHtml'
+        '410':
+          $ref: '#/components/responses/GameOverMessage'
+  /{gameId}/shop:
+    get:
+      operationId: getShopItems
+      summary: Get the listing of items available in the shop
+      tags:
+        - Shop
+      parameters:
+        - $ref: '#/components/parameters/GameId'
+      responses:
+        '200':
+          description: The items available in the shop.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShopResponse'
+        '404':
+          $ref: '#/components/responses/GameNotFoundHtml'
+        '410':
+          $ref: '#/components/responses/GameOver'
+  /{gameId}/shop/buy/{itemId}:
+    post:
+      operationId: buyShopItem
+      summary: Purchase an item
+      tags:
+        - Shop
+      parameters:
+        - $ref: '#/components/parameters/GameId'
+        - name: itemId
+          in: path
+          required: true
+          description: Unique item ID from the shop listing.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The result of the purchase.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PurchaseResponse'
+        '404':
+          $ref: '#/components/responses/GameNotFound'
+        '410':
+          $ref: '#/components/responses/GameOver'
+components:
+  parameters:
+    GameId:
+      name: gameId
+      in: path
+      required: true
+      description: Unique game ID.
+      schema:
+        type: string
+  responses:
+    GameNotFound:
+      description: Game session was not found or has expired.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GameNotFoundResponse'
+    GameNotFoundHtml:
+      description: Game session was not found or has expired; the backend may return an HTML error page.
+      content:
+        text/html:
+          schema:
+            type: string
+    GameOver:
+      description: The game has ended.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GameOverStatusResponse'
+    GameOverMessage:
+      description: The game has ended after an attempted mission.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GameOverMessageResponse'
+  schemas:
+    GameNotFoundResponse:
+      type: object
+      description: An unspecified response body for a missing or expired game session.
+      additionalProperties: true
+    StartGameResponse:
+      type: object
+      required:
+        - gameId
+        - lives
+        - gold
+        - level
+        - score
+        - highScore
+        - turn
+      properties:
+        gameId:
+          type: string
+          description: Unique game ID for the new game started.
+        lives:
+          type: number
+          description: How many lives the player starts with.
+        gold:
+          type: number
+          description: Gold the player starts with.
+        level:
+          type: number
+          description: The initial dragon level.
+        score:
+          type: number
+          description: The initial game score.
+        highScore:
+          type: number
+          description: The current highest score.
+        turn:
+          type: number
+          description: The turn number.
+    GameOverStatusResponse:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          enum:
+            - Game Over
+          description: Indicates that the game has ended.
+    GameOverMessageResponse:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+          description: Explanation that the player was defeated on the last mission.
+    ReputationResponse:
+      type: object
+      required:
+        - people
+        - state
+        - underworld
+      properties:
+        people:
+          type: number
+          description: Your reputation with people.
+        state:
+          type: number
+          description: Your reputation with state.
+        underworld:
+          type: number
+          description: Your reputation with underworld.
+    MessagesResponse:
+      type: array
+      description: List of messages.
+      items:
+        $ref: '#/components/schemas/Message'
+    Message:
+      type: object
+      required:
+        - adId
+        - message
+        - reward
+        - expiresIn
+        - probability
+      properties:
+        adId:
+          type: string
+          description: The unique ID of the message.
+        message:
+          type: string
+          description: Free text description of the message.
+        reward:
+          type: number
+          description: Reward in gold granted for successfully solving the game.
+        expiresIn:
+          type: number
+          description: The amount in turns in which the message will become unavailable for solving.
+        probability:
+          type: string
+          description: "Somewhat cryptic string like: Gamble, Hmmm...., Quite likely, Risky, Sure thing, Piece of cake, etc"
+        encrypted:
+          type: number
+          nullable: true
+          description: Message encryption type. null - no encryption, 1 - atob, 2 - rot13, other methods are unknowns. Note that encryption is applied to adId, message and probability
+    SolveMessageResponse:
+      type: object
+      required:
+        - success
+        - lives
+        - gold
+        - score
+        - highScore
+        - turn
+        - message
+      properties:
+        success:
+          type: boolean
+          description: Whether the attempt to solve the message was successful.
+        lives:
+          type: number
+          description: Amount of lives left after the attempt.
+        gold:
+          type: number
+          description: Amount of gold after the attempt.
+        score:
+          type: number
+          description: Score after the attempt.
+        highScore:
+          type: number
+          description: The current highest score.
+        turn:
+          type: number
+          description: Current turn number.
+        message:
+          type: string
+          description: Text explanation of what happened on the last turn.
+    ShopResponse:
+      type: array
+      description: List of items.
+      items:
+        $ref: '#/components/schemas/ShopItem'
+    ShopItem:
+      type: object
+      required:
+        - id
+        - name
+        - cost
+      properties:
+        id:
+          type: string
+          description: Item unique identifier.
+        name:
+          type: string
+          description: Item name.
+        cost:
+          type: number
+          description: Item cost in gold.
+    PurchaseResponse:
+      type: object
+      required:
+        - shoppingSuccess
+        - gold
+        - lives
+        - level
+        - turn
+      properties:
+        shoppingSuccess:
+          type: boolean
+          description: Whether the purchase was successful.
+        gold:
+          type: number
+          description: Amount of gold left after the transaction.
+        lives:
+          type: number
+          description: Amount of lives left after the transaction.
+        level:
+          type: number
+          description: Dragon level after the transaction.
+        turn:
+          type: number
+          description: Current turn; the turn increases even if the purchase is unsuccessful.
