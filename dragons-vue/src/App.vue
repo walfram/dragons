@@ -6,12 +6,8 @@
     <ul>
       <li><RouterLink to="/">Home</RouterLink></li>
       <li><RouterLink to="/posts">Posts</RouterLink></li>
-      <li><RouterLink to="/form-research">Form Research</RouterLink></li>
-      <li><RouterLink to="/vehicle-search">Vehicle Search</RouterLink></li>
       <li><RouterLink to="/quick-test">Quick Test</RouterLink></li>
       <li><RouterLink to="/work-log">Work Log</RouterLink></li>
-      <li><RouterLink to="/aris2">aris2</RouterLink></li>
-      <li><RouterLink to="/ispoc">ispoc</RouterLink></li>
       <li><RouterLink to="/dragons">Dragons</RouterLink></li>
     </ul>
   </nav>
